@@ -1,0 +1,12 @@
+workflows:
+  altstore-ipa:
+    name: Kotsukotsu AltStore IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 20
+    environment:
+      xcode: latest
+    scripts:
+      - name: Build unsigned IPA
+        script: bash ios/build-ipa.sh
+    artifacts:
+      - build/Kotsukotsu-unsigned.ipa
